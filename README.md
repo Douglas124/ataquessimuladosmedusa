@@ -2,8 +2,6 @@
 
 Documentação prática dos estudos realizados no curso de **Cibersegurança da Santander** pela plataforma **DIO**.
 
-> **Aviso Legal:** Todo o conteúdo e os testes descritos aqui foram executados exclusivamente em um ambiente de laboratório isolado (VMs locais) para fins educacionais. Nunca execute testes de intrusão em sistemas sem autorização explícita.
-
 > *Nota: A etapa inicial de coleta de informações via OSINT foi omitida neste laboratório, partindo direto para a configuração e exploração em ambiente controlado.*
 
 ---
@@ -60,6 +58,8 @@ Em seguida, utilizamos o **Nmap** para identificar serviços e versões nas port
 nmap -sV -p 21,22,80,445,139 192.168.56.101
 ```
 
+![Saída do Nmap mostrando as portas abertas](img/nmap.png)
+
 Com a porta **21 (FTP)** aberta, testamos o acesso inicial para confirmar que o serviço solicita autenticação:
 ```bash
 ftp 192.168.56.101
@@ -80,6 +80,8 @@ medusa -h 192.168.56.101 -U users.txt -P pass.txt -M ftp -t 6
 ```
 - O retorno apontou sucesso com usuário `msfadmin` e senha `msfadmin`.
 
+![Resultado do ataque Brute Force com Medusa no FTP](img/medusaftp.png)
+
 Por fim, validamos o acesso conectando novamente ao serviço:
 ```bash
 ftp 192.168.56.101
@@ -98,6 +100,8 @@ O Metasploitable 2 disponibiliza localmente a aplicação DVWA para testes em:
 3. Ao inspecionar a requisição, identificamos:
    - Os parâmetros enviados no formulário são `username` e `password`.
    - A mensagem retornada em caso de erro é `"Login failed"`.
+
+![Inspeção da requisição de login na aba Network do DevTools](img/network.png)
 
 Utilizando as mesmas listas `users.txt` e `pass.txt` criadas anteriormente, executamos o **Medusa** com o módulo HTTP:
 ```bash
@@ -147,4 +151,5 @@ Para confirmar o acesso e listar os compartilhamentos disponíveis (como pastas 
 smbclient -L //192.168.56.101 -U msfadmin
 ```
 *(Basta inserir a senha encontrada na etapa anterior quando solicitado.)*
-  
+
+![Listagem de compartilhamentos SMB via smbclient](img/listagemcomp.png)
